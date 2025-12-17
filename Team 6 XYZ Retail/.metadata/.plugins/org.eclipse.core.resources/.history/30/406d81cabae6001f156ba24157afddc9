@@ -1,0 +1,8 @@
+package com.team6.groupProject.entitiy;
+
+public class BillFields {
+	
+	//Book(Id,Name, UnitPrice, Quantity, total price, tax, net amount)
+	//CD(Id,Name, UnitPrice, Quantity, total price, tax, net amount)
+	//Cosmetic(Id,Name, UnitPrice, Quantity, total price, tax, net amount)
+}

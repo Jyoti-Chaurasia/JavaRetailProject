@@ -1,0 +1,288 @@
+package com.team6.groupProject.persistence;
+
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+
+import com.team6.groupProject.entitiy.Book;
+import com.team6.groupProject.entitiy.CD;
+import com.team6.groupProject.entitiy.Cosmetic;
+import com.team6.groupProject.entitiy.TemporaryBookCart;
+import com.team6.groupProject.entitiy.TemporaryCDCart;
+import com.team6.groupProject.entitiy.TemporaryCosmeticCart;
+import com.team6.groupProject.entitiy.Transaction;
+
+public class RetailDaoImpl implements RetailDao{
+
+	
+
+	@Override
+	public Book getBookById(String bid) {
+		// TODO Auto-generated method stub
+		//return null;
+		PreparedStatement preparedStatement=null;
+    	Book book=null;
+		try(
+    			Connection connection=
+    			DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/products",
+    					"root", 
+    					"root");
+    			) {
+				
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			preparedStatement=connection.prepareStatement("SELECT * FROM BOOKS WHERE BID=?");
+			preparedStatement.setString(1, bid);
+			
+			ResultSet resultSet= preparedStatement.executeQuery();
+			
+			if(resultSet.next()) {
+				String id=resultSet.getString("BID");
+				String name=resultSet.getString("NAME");
+				String author=resultSet.getString("AUTHOR");
+				String publication=resultSet.getString("PUBLICATION");
+				double price=resultSet.getDouble("PRICE");
+				int quantity=resultSet.getInt("QUANTITY");
+				
+				book=new Book(id,name,author,publication,price,quantity);
+				
+			}
+			
+    	} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return book;
+	}
+
+	
+
+	@Override
+	public CD getCDByID(String cdid) {
+		PreparedStatement preparedStatement=null;
+    	CD cd=null;
+		try(
+    			Connection connection=
+    			DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/products",
+    					"root", 
+    					"root");
+    			) {
+				
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			preparedStatement=connection.prepareStatement("SELECT * FROM CDS WHERE CDID=?");
+			preparedStatement.setString(1, cdid);
+			
+			ResultSet resultSet= preparedStatement.executeQuery();
+			
+			if(resultSet.next()) {
+				String id=resultSet.getString("CDID");
+				String name=resultSet.getString("NAME");
+				String singer=resultSet.getString("SINGER");
+				double price=resultSet.getDouble("PRICE");
+				int quantity=resultSet.getInt("QUANTITY");
+				
+				cd=new CD(id,name,singer,price,quantity);
+				
+			}
+			
+    	} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return cd;
+	}
+
+
+
+	@Override
+	public ArrayList<Book> getAllBooks() {
+		ArrayList<Book> bookList=new ArrayList<Book>();
+		PreparedStatement preparedStatement=null;
+		try(
+    			Connection connection=
+    			DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/products",
+    					"root", 
+    					"root");
+    			) {
+				
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			preparedStatement=connection.prepareStatement("SELECT * FROM BOOKS");
+
+			
+			ResultSet resultSet= preparedStatement.executeQuery();
+			
+			while(resultSet.next()) {
+				String id=resultSet.getString("BID");
+				String name=resultSet.getString("NAME");
+				String author=resultSet.getString("AUTHOR");
+				String publication=resultSet.getString("PUBLICATION");
+				double price=resultSet.getDouble("PRICE");
+				int quantity=resultSet.getInt("QUANTITY");
+				Book book=new Book(id,name,author,publication,price,quantity);
+				bookList.add(book);
+			}
+			return bookList;
+    	} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+
+	@Override
+	public TemporaryCDCart getCDCart() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TemporaryCosmeticCart getCosmeticCart() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<Transaction> getTransactions() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+
+	@Override
+	public Cosmetic getCosmeticById(String cid) {
+		PreparedStatement preparedStatement=null;
+    	Cosmetic cosmetic=null;
+		try(
+    			Connection connection=
+    			DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/products",
+    					"root", 
+    					"root");
+    			) {
+				
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			preparedStatement=connection.prepareStatement("SELECT * FROM COSMETICS WHERE CID=?");
+			preparedStatement.setString(1, cid);
+			
+			ResultSet resultSet= preparedStatement.executeQuery();
+			
+			if(resultSet.next()) {
+				String id=resultSet.getString("CID");
+				String name=resultSet.getString("NAME");
+				String brand=resultSet.getString("BRAND");
+				double price=resultSet.getDouble("PRICE");
+				int quantity=resultSet.getInt("QUANTITY");
+				
+				cosmetic=new Cosmetic(id,name,brand,price,quantity);
+				
+			}
+			
+    	} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return cosmetic;
+	}
+
+
+
+	@Override
+	public ArrayList<CD> getAllCDs() {
+		// TODO Auto-generated method stub
+		//return null;
+		ArrayList<CD> cdList=new ArrayList<CD>();
+		PreparedStatement preparedStatement=null;
+		try(
+    			Connection connection=
+    			DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/products",
+    					"root", 
+    					"root");
+    			) {
+				
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			preparedStatement=connection.prepareStatement("SELECT * FROM CDS");
+
+			
+			ResultSet resultSet= preparedStatement.executeQuery();
+			
+			while(resultSet.next()) {
+				String id=resultSet.getString("CDID");
+				String name=resultSet.getString("NAME");
+				String singer=resultSet.getString("SINGER");
+				double price=resultSet.getDouble("PRICE");
+				int quantity=resultSet.getInt("QUANTITY");
+				CD cd=new CD(id,name,singer,price,quantity);
+				cdList.add(cd);
+			}
+			return cdList;
+    	} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+
+	
+
+
+
+	@Override
+	public ArrayList<Cosmetic> getAllCosmetics() {
+		ArrayList<Cosmetic> cosmeticList=new ArrayList<Cosmetic>();
+		PreparedStatement preparedStatement=null;
+		try(
+    			Connection connection=
+    			DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/products",
+    					"root", 
+    					"root");
+    			) {
+				
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			preparedStatement=connection.prepareStatement("SELECT * FROM COSMETICS");
+
+			
+			ResultSet resultSet= preparedStatement.executeQuery();
+			
+			while(resultSet.next()) {
+				String id=resultSet.getString("CID");
+				String name=resultSet.getString("NAME");
+				String brand=resultSet.getString("BRAND");
+				double price=resultSet.getDouble("PRICE");
+				int quantity=resultSet.getInt("QUANTITY");
+				Cosmetic cosmetic=new Cosmetic(id,name,brand,price,quantity);
+				cosmeticList.add(cosmetic);
+			}
+			return cosmeticList;
+    	} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+	
+
+
+
+	@Override
+	public TemporaryBookCart getBookCart() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	
+
+}

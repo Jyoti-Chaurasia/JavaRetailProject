@@ -1,0 +1,118 @@
+package com.team6.groupProject.presentation;
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import com.team6.groupProject.entitiy.BillFields;
+import com.team6.groupProject.entitiy.Book;
+import com.team6.groupProject.entitiy.CD;
+import com.team6.groupProject.entitiy.Cosmetic;
+import com.team6.groupProject.services.RetailServices;
+import com.team6.groupProject.services.RetailServicesImpl;
+
+public class RetailPresentationImpl implements RetailPresentation {
+	Scanner sc=new Scanner(System.in);
+	private RetailServices retailService=new RetailServicesImpl();
+
+	@Override
+	public void showMenu() {
+		// TODO Auto-generated method stub
+		System.out.println("==============================");
+		System.out.println("Sapient Retail");
+		System.out.println("==============================");
+		System.out.println("1. Books");
+		System.out.println("2. CDs");
+		System.out.println("3. Cosmetics");
+		System.out.println("4. Generate Bill");
+		System.out.println("5. View Transactions");
+		System.out.println("6. Exit");
+	}
+
+	@Override
+	public void performMenu(int choice) {
+		Scanner scanner = new Scanner(System.in);
+		switch(choice) {
+		case 1:
+			ArrayList<Book> bookList=retailService.getAllBooks();
+			if(bookList!=null && bookList.size()!=0) {
+				for(Book books:bookList) {
+					System.out.println(books);
+				}
+			}
+			else {
+				System.out.println("No Book available right now");
+			}
+			System.out.println("Select Book By ID :");
+			String bId=sc.next();
+			System.out.println("Selected Book Details: \n"+retailService.getBookById(bId));
+			
+			System.out.println("Quantity :");
+			int bookQuantity = sc.nextInt();
+			retailService.addProductToCart(bId, bookQuantity);
+			
+			break;
+			
+		case 2:
+			//CDs
+			ArrayList<CD> cdList=retailService.getAllCDs();
+			if(cdList!=null && cdList.size()!=0) {
+				for(CD cds:cdList) {
+					System.out.println(cds);
+				}
+			}
+			else {
+				System.out.println("No CDs available right now");
+			}
+			System.out.println("Select CD By ID :");
+			String cdid=sc.next();
+			System.out.println("Selected CD Details: \n"+retailService.getCDById(cdid));
+			
+			System.out.println("Quantity :");
+			int cdQuantity = sc.nextInt();
+			retailService.addProductToCart(cdid, cdQuantity);
+				
+			break;
+			
+		case 3:
+			//Cosmetics
+			ArrayList<Cosmetic> cosmeticList=retailService.getAllCosmetics();
+			if(cosmeticList!=null && cosmeticList.size()!=0) {
+				for(Cosmetic cosmetics:cosmeticList) {
+					System.out.println(cosmetics);
+				}
+			}
+			else {
+				System.out.println("No Cosmetics available right now");
+			}
+			System.out.println("Select Cosmetic By ID :");
+			String cId=sc.next();
+			System.out.println("Selected Cosmetic Details: \n"+retailService.getCosmeticById(cId));
+			
+			System.out.println("Quantity :");
+			int cosmeticQuantity = sc.nextInt();
+			retailService.addProductToCart(cId, cosmeticQuantity);
+				
+			break;
+			
+		case 4:
+			//Generate bill
+			System.out.println("Under Development");
+			ArrayList<BillFields> bill = retailService.generateBill(null, null, null)
+			break;
+			
+		case 5:
+			//View Transactions
+			System.out.println("Under Development");
+			break;
+		
+		case 6:
+			System.out.println("Thanks for using retail management system");
+			System.exit(0);
+			break;
+		
+		default:
+			System.out.println("Invalid choice!");
+		}
+	}
+}

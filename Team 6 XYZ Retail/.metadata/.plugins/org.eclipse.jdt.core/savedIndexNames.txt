@@ -1,0 +1,6 @@
+INDEX VERSION 1.134+C:\Users\manalfre\Desktop\java-project-team-6\Team 6 XYZ Retail\.metadata\.plugins\org.eclipse.jdt.core
+2390203708.index
+1865797976.index
+2667119863.index
+252431506.index
+432237030.index

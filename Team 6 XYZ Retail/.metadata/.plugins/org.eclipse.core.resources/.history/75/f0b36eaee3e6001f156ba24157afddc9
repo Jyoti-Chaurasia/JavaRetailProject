@@ -1,0 +1,139 @@
+package com.team6.groupProject.entitiy;
+
+public class BillFields {
+	
+	//Book(Id,Name, UnitPrice, Quantity, total price, tax, net amount)
+	//CD(Id,Name, UnitPrice, Quantity, total price, tax, net amount)
+	//Cosmetic(Id,Name, UnitPrice, Quantity, total price, tax, net amount)
+	private String bId, bName,cdId, cdName, cId, cName;
+	private int bQuantity, cdQuantity, cQuantity;
+	private double bUnitPrice, bTotalPrice, bTax, bNetAmt, cdUnitPrice, cdTotalPrice, cdTax, cdNetAmt, cUnitPrice, cTotalPrice, cTax, cNetAmt;
+	
+	public String getbId() {
+		return bId;
+	}
+	public void setbId(String bId) {
+		this.bId = bId;
+	}
+	public String getbName() {
+		return bName;
+	}
+	public void setbName(String bName) {
+		this.bName = bName;
+	}
+	public String getCdId() {
+		return cdId;
+	}
+	public void setCdId(String cdId) {
+		this.cdId = cdId;
+	}
+	public String getCdName() {
+		return cdName;
+	}
+	public void setCdName(String cdName) {
+		this.cdName = cdName;
+	}
+	public String getcId() {
+		return cId;
+	}
+	public void setcId(String cId) {
+		this.cId = cId;
+	}
+	public String getcName() {
+		return cName;
+	}
+	public void setcName(String cName) {
+		this.cName = cName;
+	}
+	public int getbQuantity() {
+		return bQuantity;
+	}
+	public void setbQuantity(int bQuantity) {
+		this.bQuantity = bQuantity;
+	}
+	public int getCdQuantity() {
+		return cdQuantity;
+	}
+	public void setCdQuantity(int cdQuantity) {
+		this.cdQuantity = cdQuantity;
+	}
+	public int getcQuantity() {
+		return cQuantity;
+	}
+	public void setcQuantity(int cQuantity) {
+		this.cQuantity = cQuantity;
+	}
+	public double getbUnitPrice() {
+		return bUnitPrice;
+	}
+	public void setbUnitPrice(double bUnitPrice) {
+		this.bUnitPrice = bUnitPrice;
+	}
+	public double getbTotalPrice() {
+		return bTotalPrice;
+	}
+	public void setbTotalPrice(double bTotalPrice) {
+		this.bTotalPrice = bTotalPrice;
+	}
+	public double getbTax() {
+		return bTax;
+	}
+	public void setbTax(double bTax) {
+		this.bTax = bTax;
+	}
+	public double getbNetAmt() {
+		return bNetAmt;
+	}
+	public void setbNetAmt(double bNetAmt) {
+		this.bNetAmt = bNetAmt;
+	}
+	public double getCdUnitPrice() {
+		return cdUnitPrice;
+	}
+	public void setCdUnitPrice(double cdUnitPrice) {
+		this.cdUnitPrice = cdUnitPrice;
+	}
+	public double getCdTotalPrice() {
+		return cdTotalPrice;
+	}
+	public void setCdTotalPrice(double cdTotalPrice) {
+		this.cdTotalPrice = cdTotalPrice;
+	}
+	public double getCdTax() {
+		return cdTax;
+	}
+	public void setCdTax(double cdTax) {
+		this.cdTax = cdTax;
+	}
+	public double getCdNetAmt() {
+		return cdNetAmt;
+	}
+	public void setCdNetAmt(double cdNetAmt) {
+		this.cdNetAmt = cdNetAmt;
+	}
+	public double getcUnitPrice() {
+		return cUnitPrice;
+	}
+	public void setcUnitPrice(double cUnitPrice) {
+		this.cUnitPrice = cUnitPrice;
+	}
+	public double getcTotalPrice() {
+		return cTotalPrice;
+	}
+	public void setcTotalPrice(double cTotalPrice) {
+		this.cTotalPrice = cTotalPrice;
+	}
+	public double getcTax() {
+		return cTax;
+	}
+	public void setcTax(double cTax) {
+		this.cTax = cTax;
+	}
+	public double getcNetAmt() {
+		return cNetAmt;
+	}
+	public void setcNetAmt(double cNetAmt) {
+		this.cNetAmt = cNetAmt;
+	}
+	
+}

@@ -1,0 +1,45 @@
+package com.team6.groupProject.services;
+
+import java.util.ArrayList;
+
+import com.team6.groupProject.entitiy.BillFields;
+import com.team6.groupProject.entitiy.Book;
+import com.team6.groupProject.entitiy.CD;
+import com.team6.groupProject.entitiy.Cosmetic;
+import com.team6.groupProject.entitiy.Product;
+import com.team6.groupProject.entitiy.TemporaryBookCart;
+import com.team6.groupProject.entitiy.TemporaryCDCart;
+import com.team6.groupProject.entitiy.TemporaryCosmeticCart;
+import com.team6.groupProject.entitiy.TimeStamp;
+import com.team6.groupProject.entitiy.Transaction;
+import com.team6.groupProject.entitiy.UpdateEntity;
+
+public interface RetailServices {
+//Services Contract
+	//Sneha
+	Book getBookById(String bId);
+	CD getCDById(String cdId);
+	Cosmetic getCosmeticById(String cId);
+	
+	
+	ArrayList<Book> getAllBooks();
+	ArrayList<CD> getAllCDs();
+	ArrayList<Cosmetic> getAllCosmetics();
+	
+	//Manan
+	Product addProductToCart(String Id, int quantity);
+	
+	//Jyoti
+	double calculateBill(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart, TemporaryCosmeticCart temporaryCosmeticCart );
+	double calculateTax(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart, TemporaryCosmeticCart temporaryCosmeticCart);
+	double totalAmount();
+
+	
+	//ChirAG
+	ArrayList<BillFields> generateBill(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart,
+			TemporaryCosmeticCart temporaryCosmeticCart);
+	ArrayList<Transaction> retrieveTransactions();
+	TimeStamp noteTimeStamp();	
+	UpdateEntity updateDatabase();
+	
+}

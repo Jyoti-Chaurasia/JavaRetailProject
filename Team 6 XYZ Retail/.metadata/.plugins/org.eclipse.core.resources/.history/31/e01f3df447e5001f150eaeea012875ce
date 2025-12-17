@@ -1,0 +1,10 @@
+package com.team6.groupProject.client;
+
+public class RetailMain {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

@@ -1,0 +1,20 @@
+package com.team6.groupProject.persistence;
+
+import com.team6.groupProject.entitiy.Book;
+import com.team6.groupProject.entitiy.CD;
+import com.team6.groupProject.entitiy.Cosmetic;
+import com.team6.groupProject.entitiy.TemporaryBookCart;
+import com.team6.groupProject.entitiy.TemporaryCDCart;
+import com.team6.groupProject.entitiy.TemporaryCosmeticCart;
+
+public interface RetailDao {
+	
+	Book addBookById(String id);
+	CD addCDByID(String id);
+	Cosmetic getCosmeticById(String id);
+	TemporaryBookCart getBookCart();
+	TemporaryCDCart getCDCart();
+	TemporaryCosmeticCart getCosmeticCart();
+	
+	
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.Book"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.CD"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.Cosmetic"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.Product"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.TemporaryBookCart"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.TemporaryCDCart"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.TemporaryCosmeticCart"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.TimeStamp"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.BillFields"/>
+    <fullyQualifiedTypeName name="lombok.Data"/>
+    <fullyQualifiedTypeName name="lombok.NoArgsConstructor"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.UpdateEntity"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="com.team6.groupProject.entitiy.Transaction"/>
+    <fullyQualifiedTypeName name="lombok.AllArgsConstructor"/>
+</qualifiedTypeNameHistroy>

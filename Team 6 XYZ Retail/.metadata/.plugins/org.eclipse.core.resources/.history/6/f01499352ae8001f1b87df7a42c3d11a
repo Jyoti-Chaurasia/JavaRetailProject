@@ -1,0 +1,10 @@
+package com.team6.groupProject.exceptions;
+
+public class NegativeQuantityException {
+	public NegativeQuantityException() {
+		super();
+	}
+	public NegativeQuantityException(String message) {
+		super(message);
+	}s
+}

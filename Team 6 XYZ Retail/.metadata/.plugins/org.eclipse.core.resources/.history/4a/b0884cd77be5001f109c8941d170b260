@@ -1,0 +1,48 @@
+package com.team6.groupProject.persistence;
+
+import com.team6.groupProject.entitiy.Book;
+import com.team6.groupProject.entitiy.CD;
+import com.team6.groupProject.entitiy.Cosmetic;
+import com.team6.groupProject.entitiy.TemporaryBookCart;
+import com.team6.groupProject.entitiy.TemporaryCDCart;
+import com.team6.groupProject.entitiy.TemporaryCosmeticCart;
+
+public class RetailDaoImpl implements RetailDao {
+
+	@Override
+	public Book addBookById(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public CD addCDByID(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Cosmetic getCosmeticById(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TemporaryBookCart getBookCart() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TemporaryCDCart getCDCart() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TemporaryCosmeticCart getCosmeticCart() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

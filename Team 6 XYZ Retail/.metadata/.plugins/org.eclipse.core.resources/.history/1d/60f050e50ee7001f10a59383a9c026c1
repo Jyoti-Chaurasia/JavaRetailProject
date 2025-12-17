@@ -1,0 +1,186 @@
+package com.team6.groupProject.presentation;
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import com.team6.groupProject.entitiy.*;
+import com.team6.groupProject.services.RetailServices;
+import com.team6.groupProject.services.RetailServicesImpl;
+
+public class RetailPresentationImpl implements RetailPresentation {
+	Scanner sc=new Scanner(System.in);
+	private RetailServices retailService=new RetailServicesImpl();
+
+	@Override
+	public void showMenu() {
+		// TODO Auto-generated method stub
+		System.out.println("==============================");
+		System.out.println("Sapient Retail");
+		System.out.println("==============================");
+		System.out.println("1. Books");
+		System.out.println("2. CDs");
+		System.out.println("3. Cosmetics");
+		System.out.println("4. Generate Bill");
+		System.out.println("5. View Transactions");
+		System.out.println("6. Exit");
+	}
+
+	@Override
+	public void performMenu(int choice) {
+		Scanner scanner = new Scanner(System.in);
+		switch(choice) {
+		case 1:
+			ArrayList<Book> bookList=retailService.getAllBooks();
+			if(bookList!=null && bookList.size()!=0) {
+				for(Book books:bookList) {
+					System.out.println(books);
+				}
+			}
+			else {
+				System.out.println("No Book available right now");
+			}
+			System.out.println("Select Book By ID :");
+			String bId=sc.next();
+			System.out.println("Selected Book Details: \n"+retailService.getBookById(bId));
+			
+			System.out.println("Quantity :");
+			int bookQuantity = sc.nextInt();
+			retailService.addProductToCart(bId, bookQuantity);
+			
+			break;
+			
+		case 2:
+			//CDs
+			ArrayList<CD> cdList=retailService.getAllCDs();
+			if(cdList!=null && cdList.size()!=0) {
+				for(CD cds:cdList) {
+					System.out.println(cds);
+				}
+			}
+			else {
+				System.out.println("No CDs available right now");
+			}
+			System.out.println("Select CD By ID :");
+			String cdid=sc.next();
+			System.out.println("Selected CD Details: \n"+retailService.getCDById(cdid));
+			
+			System.out.println("Quantity :");
+			int cdQuantity = sc.nextInt();
+			retailService.addProductToCart(cdid, cdQuantity);
+				
+			break;
+			
+		case 3:
+			//Cosmetics
+			ArrayList<Cosmetic> cosmeticList=retailService.getAllCosmetics();
+			if(cosmeticList!=null && cosmeticList.size()!=0) {
+				for(Cosmetic cosmetics:cosmeticList) {
+					System.out.println(cosmetics);
+				}
+			}
+			else {
+				System.out.println("No Cosmetics available right now");
+			}
+			System.out.println("Select Cosmetic By ID :");
+			String cId=sc.next();
+			System.out.println("Selected Cosmetic Details: \n"+retailService.getCosmeticById(cId));
+			
+			System.out.println("Quantity :");
+			int cosmeticQuantity = sc.nextInt();
+			retailService.addProductToCart(cId, cosmeticQuantity);
+				
+			break;
+			
+		case 4:
+			//Generate bill
+			double totalAmount=retailService.totalAmount();
+			double tax=retailService.calculateTax();
+			System.out.println("ID   NAME   UNIT PRICE   TOTAL PRICE   TAX   NET AMOUNT");
+			System.out.println("Books");
+			
+			ArrayList<BillFields> bookBill = retailService.generateBookBill();
+			for(BillFields field: bookBill) {
+				System.out.print(field.getId());
+				System.out.print("   ");
+				System.out.print(field.getName());
+				System.out.print("   ");
+				System.out.print(field.getUnitPrice());
+				System.out.print("   ");
+				System.out.print(field.getTotalPrice());
+				System.out.print("   ");
+				System.out.print(field.getTax());
+				System.out.print("   ");
+				System.out.print(field.getNetAmt());
+				System.out.println();
+			}
+			System.out.println("==========================================");
+			System.out.println("CDs");
+			
+			ArrayList<BillFields> cdBill = retailService.generateCDBill();
+			for(BillFields field: cdBill) {
+				System.out.print(field.getId());
+				System.out.print("   ");
+				System.out.print(field.getName());
+				System.out.print("   ");
+				System.out.print(field.getUnitPrice());
+				System.out.print("   ");
+				System.out.print(field.getTotalPrice());
+				System.out.print("   ");
+				System.out.print(field.getTax());
+				System.out.print("   ");
+				System.out.print(field.getNetAmt());
+				System.out.println();
+			}
+			System.out.println("==========================================");
+			System.out.println("Cosmetics");
+			
+			ArrayList<BillFields> cosmeticsBill = retailService.generateCosmeticBill();
+			for(BillFields field: cosmeticsBill) {
+				System.out.print(field.getId());
+				System.out.print("   ");
+				System.out.print(field.getName());
+				System.out.print("   ");
+				System.out.print(field.getUnitPrice());
+				System.out.print("   ");
+				System.out.print(field.getTotalPrice());
+				System.out.print("   ");
+				System.out.print(field.getTax());
+				System.out.print("   ");
+				System.out.print(field.getNetAmt());
+				System.out.println();
+			}
+			System.out.print("Total Amount(Exclusive tax) : " + retailService.calculateBill());
+			System.out.println();
+			System.out.print("Tax : "+tax);
+			System.out.println();
+			System.out.print("Net Amount : " + totalAmount);
+			System.out.println();
+			System.out.println("Time : " + retailService.getTime());
+			retailService.createTransaction();
+			break;
+			
+		case 5:
+			//View Transactions
+			ArrayList<Transaction> transactions = retailService.retrieveTransactions();
+			System.out.println("ID |  TAX  | TOTAL AMOUNT");
+			for(Transaction transaction: transactions) {
+				System.out.print(transaction.getId());
+				System.out.print("   ");
+				System.out.print(transaction.getTax());
+				System.out.print("   ");
+				System.out.print(transaction.getTotalAmount());
+				System.out.println();
+			}
+			break;
+		
+		case 6:
+			System.out.println("Thanks for using retail management system");
+			System.exit(0);
+			break;
+		
+		default:
+			System.out.println("Invalid choice!");
+		}
+	}
+}

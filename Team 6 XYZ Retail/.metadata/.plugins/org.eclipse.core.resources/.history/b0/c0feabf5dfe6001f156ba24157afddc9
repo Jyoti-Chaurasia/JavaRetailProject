@@ -1,0 +1,226 @@
+package com.team6.groupProject.services;
+
+import java.util.*;
+
+
+import com.team6.groupProject.entitiy.BillFields;
+import com.team6.groupProject.entitiy.Book;
+import com.team6.groupProject.entitiy.CD;
+import com.team6.groupProject.entitiy.Cosmetic;
+import com.team6.groupProject.entitiy.Product;
+import com.team6.groupProject.entitiy.TemporaryBookCart;
+import com.team6.groupProject.entitiy.TemporaryCDCart;
+import com.team6.groupProject.entitiy.TemporaryCosmeticCart;
+import com.team6.groupProject.entitiy.TimeStamp;
+import com.team6.groupProject.entitiy.Transaction;
+import com.team6.groupProject.entitiy.UpdateEntity;
+import com.team6.groupProject.persistence.RetailDao;
+import com.team6.groupProject.persistence.RetailDaoImpl;
+
+public class RetailServicesImpl implements RetailServices {
+	private RetailDao retailDao=new RetailDaoImpl();
+
+	@Override
+	public Book getBookById(String bId) {
+		Book book=retailDao.getBookById(bId);
+		return book;
+	}
+
+	@Override
+	public CD getCDById(String cdId) {
+		CD cd=retailDao.getCDByID(cdId);
+		return cd;
+	}
+
+	@Override
+	public Cosmetic getCosmeticById(String cId) {
+		Cosmetic cosmetic=retailDao.getCosmeticById(cId);
+		return cosmetic;
+	}
+
+private Product getProductById(String id) {
+        
+		if (id.startsWith("B")) {
+            return getBookById(id);
+        } else if (id.startsWith("CD")) {
+            return getCDById(id);
+        } else if (id.startsWith("C")) {
+            return getCosmeticById(id);
+        }
+        return null;
+    }
+	
+	
+	@Override
+	public Product addProductToCart(String Id, int quantity) {
+		// Fetch the product by ID
+        Product product = getProductById(Id);
+ 
+        //Exception if product not found, to be created
+        if (product == null) {
+            return null;
+        }
+        
+        // Add the product to the appropriate cart based on its type
+        if (product instanceof Book) {
+        	retailDao.addBookToCart(Id, quantity);
+        	
+        } else if (product instanceof CD) {
+        	retailDao.addCDToCart(Id, quantity);
+        } else if (product instanceof Cosmetic) {
+        	retailDao.addCosmeticToCart(Id, quantity);
+        }
+ 
+        return null;
+	}
+	@Override
+	public double calculateBill(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart,
+			TemporaryCosmeticCart temporaryCosmeticCart) {
+		Map<String, Integer> cartItems= temporaryBookCart.getItems();
+		double amount = cartItems.entrySet().stream()
+			    .mapToDouble(entry -> getBookById(entry.getKey()).getPrice() * entry.getValue())
+			    .sum();
+		
+		cartItems= temporaryCDCart.getItems();
+		amount = cartItems.entrySet().stream()
+			    .mapToDouble(entry -> getBookById(entry.getKey()).getPrice() * entry.getValue())
+			    .sum();
+		
+		cartItems= temporaryCosmeticCart.getItems();
+		amount = cartItems.entrySet().stream()
+			    .mapToDouble(entry -> getBookById(entry.getKey()).getPrice() * entry.getValue())
+			    .sum();
+		
+		return amount;
+	}
+
+
+	@Override
+	public double calculateTax(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart,
+			TemporaryCosmeticCart temporaryCosmeticCart) {
+		double amount=0, tax=0;
+		// currently no tax on books
+
+		Map<String, Integer> cartItems;
+		/*
+		cartItems= temporaryBookCart.getItems();
+		amount = cartItems.entrySet().stream()
+			    .mapToDouble(entry -> getBookById(entry.getKey()).getPrice() * entry.getValue())
+			    .sum();
+		tax += 0*amount;
+		amount=0;
+		*/
+		cartItems= temporaryCDCart.getItems();
+		amount = cartItems.entrySet().stream()
+			    .mapToDouble(entry -> getBookById(entry.getKey()).getPrice() * entry.getValue())
+			    .sum();
+		tax += 0.1 *amount;
+		amount=0;
+		
+		cartItems= temporaryCosmeticCart.getItems();
+		amount = cartItems.entrySet().stream()
+			    .mapToDouble(entry -> getBookById(entry.getKey()).getPrice() * entry.getValue())
+			    .sum();
+		tax += 0.12 *amount;
+		
+		return tax;
+	}
+
+	@Override
+	public double totalAmount() {
+		
+		return calculateBill(retailDao.getBookCart(), retailDao.getCDCart(), retailDao.getCosmeticCart()) + calculateTax(retailDao.getBookCart(), retailDao.getCDCart(), retailDao.getCosmeticCart());
+	}
+	
+	
+	@Override
+	public ArrayList<Transaction> retrieveTransactions() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/*@Override
+	public ArrayList<BillFields> generateBill(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart,
+			TemporaryCosmeticCart temporaryCosmeticCart) {
+		// TODO Auto-generated method stub
+		Map<String, Integer> booksCart = temporaryBookCart.getItems();
+		Map<String, Integer> cdsCart = temporaryCDCart.getItems();
+		Map<String, Integer> cosmeticsCart = temporaryCosmeticCart.getItems();
+		ArrayList<BillFields> bill = new ArrayList<>();
+		for(String bId : booksCart.keySet()) {
+			Book tempBook = getBookById(bId);
+			BillFields book = new BillFields();
+			book.setbId(bId);
+			book.setbName(tempBook.getName());
+			book.setbUnitPrice(tempBook.getPrice());
+			book.setbQuantity(booksCart.get(bId));
+			book.setbTotalPrice(tempBook.getPrice()*booksCart.get(bId));
+			book.setbTax(0);
+			book.setbNetAmt(book.getbTotalPrice());
+			bill.add(book);
+		}
+		for(String cdId : cdsCart.keySet()) {
+			CD tempCD = getCDById(cdId);
+			BillFields cd = new BillFields();
+			cd.setCdId(cdId);
+			cd.setCdName(tempCD.getName());
+			cd.setCdUnitPrice(tempCD.getPrice());
+			cd.setCdQuantity(cdsCart.get(cdId));
+			cd.setCdTotalPrice(tempCD.getPrice()*cdsCart.get(cdId));
+			cd.setCdTax(cd.getCdTotalPrice()*0.1);
+			cd.setCdNetAmt(cd.getCdTax()+cd.getCdTotalPrice());
+			bill.add(cd);
+		}
+		for(String cId : cosmeticsCart.keySet()) {
+			Cosmetic tempC = getCosmeticById(cId);
+			BillFields c = new BillFields();
+			c.setcId(cId);
+			c.setcName(tempC.getName());
+			c.setcUnitPrice(tempC.getPrice());
+			c.setcQuantity(cosmeticsCart.get(cId));
+			c.setcTotalPrice(tempC.getPrice()*cosmeticsCart.get(cId));
+			c.setcTax(c.getcTotalPrice()*0.1);
+			c.setcNetAmt(c.getcTax()+c.getcTotalPrice());
+			bill.add(c);
+		}
+		return bill;
+	}
+*/
+	
+	
+	@Override
+	public ArrayList<BillFields> generateBill(){
+		
+		return null;
+	}
+	@Override
+	public TimeStamp noteTimeStamp() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public UpdateEntity updateDatabase() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<Book> getAllBooks() {
+		// TODO Auto-generated method stub
+		return retailDao.getAllBooks();
+	}
+
+	@Override
+	public ArrayList<CD> getAllCDs() {
+		// TODO Auto-generated method stub
+		return retailDao.getAllCDs();
+	}
+
+	@Override
+	public ArrayList<Cosmetic> getAllCosmetics() {
+		// TODO Auto-generated method stub
+		return retailDao.getAllCosmetics();
+	}
+
+}

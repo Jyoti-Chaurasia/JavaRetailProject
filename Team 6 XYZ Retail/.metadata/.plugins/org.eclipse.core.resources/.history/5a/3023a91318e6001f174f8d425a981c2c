@@ -1,0 +1,87 @@
+package com.team6.groupProject.services;
+
+import java.util.ArrayList;
+
+import com.team6.groupProject.entitiy.BillFields;
+import com.team6.groupProject.entitiy.Book;
+import com.team6.groupProject.entitiy.CD;
+import com.team6.groupProject.entitiy.Cosmetic;
+import com.team6.groupProject.entitiy.Product;
+import com.team6.groupProject.entitiy.TemporaryBookCart;
+import com.team6.groupProject.entitiy.TemporaryCDCart;
+import com.team6.groupProject.entitiy.TemporaryCosmeticCart;
+import com.team6.groupProject.entitiy.TimeStamp;
+import com.team6.groupProject.entitiy.Transaction;
+import com.team6.groupProject.entitiy.UpdateEntity;
+
+public class RetailServicesImpl implements RetailServices {
+
+	@Override
+	public Book getBookById(String bId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public CD getCDById(String cdId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Cosmetic getCosmeticById(String cId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Product addProductToCart(String Id, int quantity) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public double calculateBill(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart,
+			TemporaryCosmeticCart temporaryCosmeticCart) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public ArrayList<Transaction> retrieveTransactions() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public double calculateTax(TemporaryBookCart temporaryBookCart, TemporaryCDCart temporaryCDCart,
+			TemporaryCosmeticCart temporaryCosmeticCart) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public double totalAmount() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public ArrayList<BillFields> generateBill() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TimeStamp noteTimeStamp() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public UpdateEntity updateDatabase() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
